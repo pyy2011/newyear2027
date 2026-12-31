@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08070f">
+<title>新年快乐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#08070f;color:#f6f1e9;
+ font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+ -webkit-tap-highlight-color:transparent;user-select:none}
+#bg{position:fixed;inset:0;background:
+  radial-gradient(ellipse 90% 70% at 50% 108%,rgba(255,120,60,.20),transparent 60%),
+  radial-gradient(circle at 20% 18%,rgba(120,90,255,.18),transparent 48%),
+  radial-gradient(circle at 82% 22%,rgba(0,210,190,.12),transparent 45%),
+  linear-gradient(170deg,#0b0a16 0%,#141024 52%,#1a0e19 100%)}
+#grain{position:fixed;inset:0;opacity:.16;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+#rings{position:fixed;left:50%;top:46%;width:min(92vw,420px);height:min(92vw,420px);
+ transform:translate(-50%,-50%);pointer-events:none}
+.ring{position:absolute;inset:0;border:1px solid rgba(255,214,150,.16);border-radius:50%;
+ animation:ring 5s ease-out infinite}
+.ring:nth-child(2){animation-delay:-1.7s;border-color:rgba(255,214,150,.10)}
+.ring:nth-child(3){animation-delay:-3.4s;border-color:rgba(255,214,150,.07)}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:.8}100%{transform:scale(1.45);opacity:0}}
+#glow{position:fixed;left:50%;top:44%;width:min(78vw,360px);height:min(78vw,360px);
+ transform:translate(-50%,-50%);border-radius:50%;filter:blur(48px);
+ background:radial-gradient(circle,rgba(255,168,92,.30),rgba(180,70,120,.14) 55%,transparent 72%);
+ animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}
+ 50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+canvas{position:fixed;inset:0;pointer-events:none}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;
+ justify-content:space-between;padding:22px 24px;font-size:11px;letter-spacing:.26em;
+ color:rgba(255,232,198,.62)}
+.topbar .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffcf8a;
+ box-shadow:0 0 10px #ffcf8a;margin-right:8px;vertical-align:middle;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.wrap{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;padding:20px 22px}
+.eyebrow{font-size:11px;letter-spacing:.5em;color:#ffd59a;margin-bottom:20px;
+ display:flex;align-items:center;gap:14px;opacity:.9}
+.eyebrow:before,.eyebrow:after{content:"";width:26px;height:1px;
+ background:linear-gradient(90deg,transparent,#ffd59a);opacity:.6}
+.eyebrow:after{background:linear-gradient(90deg,#ffd59a,transparent)}
+.year{position:relative;font-size:clamp(76px,25vw,150px);font-weight:900;line-height:.86;
+ letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+ background:linear-gradient(180deg,#fff9e8 0%,#ffe1a8 42%,#ff9c5b 78%,#d95b7a 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 10px 30px rgba(255,140,80,.35));
+ animation:riseIn 1s cubic-bezier(.16,1,.3,1) both}
+.year:after{content:"";position:absolute;left:-8%;right:-8%;bottom:6%;height:2px;
+ background:linear-gradient(90deg,transparent,rgba(255,220,160,.7),transparent);filter:blur(1px)}
+.title{font-size:clamp(20px,6.2vw,32px);font-weight:300;letter-spacing:.62em;
+ text-indent:.62em;color:#fff4df;margin-top:22px;
+ animation:riseIn 1s .18s cubic-bezier(.16,1,.3,1) both}
+@keyframes riseIn{0%{transform:translateY(24px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.en{font-size:10px;letter-spacing:.44em;color:rgba(255,220,175,.55);margin-top:12px;
+ animation:riseIn 1s .3s both}
+.card{position:relative;margin-top:34px;width:min(88vw,360px);padding:20px 22px 22px;
+ border:1px solid rgba(255,220,170,.22);border-radius:20px;
+ background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
+ animation:riseIn 1s .36s cubic-bezier(.16,1,.3,1) both;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,220,160,.75),transparent)}
+.who{font-size:12px;letter-spacing:.24em;color:#ffd59a;text-transform:uppercase}
+.who b{font-weight:600;font-size:15px;letter-spacing:.14em;color:#fff6e6}
+.divider{width:100%;height:1px;margin:14px 0 13px;
+ background:linear-gradient(90deg,transparent,rgba(255,220,170,.28),transparent)}
+.msg{font-size:14px;line-height:2;color:rgba(255,246,230,.88);white-space:pre-line;letter-spacing:.05em}
+.foot{margin-top:26px;display:flex;align-items:center;gap:10px;font-size:11px;
+ letter-spacing:.22em;color:rgba(255,226,184,.65);animation:riseIn 1s .5s both}
+.foot .spark{color:#ffcf8a;font-size:14px;animation:spin 8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+#qrbox{position:relative;z-index:5;margin-top:16px;padding:9px;background:#fff;border-radius:12px;
+ box-shadow:0 12px 32px rgba(0,0,0,.45);display:none;text-align:center}
+#qrbox img{width:104px;height:104px;display:block}
+#qrbox div{color:#8a0f16;font-size:10px;margin-top:5px;letter-spacing:.06em}
+.hint{position:fixed;bottom:26px;left:0;right:0;text-align:center;font-size:11px;
+ letter-spacing:.24em;color:rgba(255,226,184,.5);z-index:5;animation:blink 2.6s infinite}
+.tip{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:12;
+ background:rgba(20,16,30,.92);border:1px solid rgba(255,220,170,.25);color:#fff2dd;
+ padding:9px 18px;border-radius:20px;font-size:12px;letter-spacing:.08em;
+ opacity:0;transition:opacity .25s;pointer-events:none}
+.tip.show{opacity:1}
+@media (max-height:640px){.card{margin-top:20px;padding:14px 18px}.year{font-size:clamp(62px,20vw,110px)}}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="grain"></div><div id="glow"></div><div id="rings">
+ <div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+<canvas id="fx"></canvas>
+<div class="topbar"><span><i class="dot"></i>2026 → 2027</span><span>✦ NEW CHAPTER</span></div>
+<div class="wrap">
+  <div class="eyebrow">辞 旧 迎 新</div>
+  <div class="year" id="year">2027</div>
+  <div class="title">新年快乐</div>
+  <div class="en">HAPPY NEW YEAR · HAPPY YOU</div>
+  <div class="card">
+    <div class="who">TO <b id="who"></b></div>
+    <div class="divider"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="foot"><span class="spark">✦</span><span>新 的 一 年 · 闪 闪 发 光</span></div>
+  <div id="qrbox"></div>
+</div>
+<div class="hint">轻点屏幕 · 放一束烟花</div>
+<div id="tip" class="tip"></div>
+<script>
+(function(){
+  var CFG = {"title": "新年快乐", "to": "", "message": "愿你新的一年，万事顺遂，平安喜乐，\n所得皆所愿，所行皆坦途。", "autoShare": false, "year": "2027"};
+  var d = new Date();
+  var y = d.getFullYear() + (d.getMonth() === 11 && d.getDate() >= 20 ? 1 : 0);
+  document.getElementById('year').textContent = CFG.year || String(y);
+  document.title = (CFG.to ? CFG.to + ' · ' : '') + (CFG.title || '新年快乐');
+  var to = CFG.to || '';
+  document.getElementById('who').textContent = to || '特别的人';
+  document.getElementById('msg').textContent = CFG.message ||
+    '愿你新的一年，眼里有光，心里有暖，\n所愿皆成真，所行皆坦途。';
+
+  var c = document.getElementById('fx'), x = c.getContext('2d');
+  var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;
+    c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);}
+  resize(); window.addEventListener('resize', resize);
+
+  var parts = [], rockets = [];
+  var palettes = [
+    ['#ffe2a8','#ffb36b','#ff7a8a','#fff8e6'],
+    ['#b8f5ff','#7fd4ff','#c9b8ff','#ffffff'],
+    ['#ffd59a','#ff9d5c','#e8b4ff','#fff4d6']
+  ];
+  var colors = ['#ffd59a','#ff9d5c','#9fe6ff','#e0b8ff','#fff6df','#ff7a9c'];
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function burst(px,py,big){
+    var pal = palettes[Math.floor(Math.random()*palettes.length)];
+    var n = big ? 64 : 44;
+    for(var i=0;i<n;i++){
+      var a = Math.PI*2*i/n + rand(-.12,.12), s = rand(1, big?5.4:4.2);
+      parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+        life:1,decay:rand(.008,.015),size:rand(1.2,2.9),
+        color:pal[Math.floor(Math.random()*pal.length)],trail:Math.random()<.35});
+    }
+  }
+  function rocket(){
+    rockets.push({x:rand(W*.12,W*.88),y:H+10,vy:rand(-8,-12),
+      target:rand(H*.14,H*.5),color:colors[Math.floor(Math.random()*colors.length)]});
+  }
+  var lastAuto = 0;
+  function tick(t){
+    x.clearRect(0,0,W,H);
+    x.globalCompositeOperation='lighter';
+    if(t-lastAuto>850){rocket();lastAuto=t;}
+    for(var i=rockets.length-1;i>=0;i--){
+      var r=rockets[i];
+      x.beginPath();x.moveTo(r.x,r.y+8);x.lineTo(r.x,r.y);
+      x.strokeStyle=r.color;x.lineWidth=1.6;x.stroke();
+      r.y+=r.vy;r.vy+=.05;
+      if(r.y<=r.target||r.vy>=0){burst(r.x,r.y,true);rockets.splice(i,1);}
+    }
+    for(var j=parts.length-1;j>=0;j--){
+      var p=parts[j];
+      if(p.trail){x.globalAlpha=p.life*.25;x.beginPath();
+        x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*3,p.y-p.vy*3);
+        x.strokeStyle=p.color;x.lineWidth=p.size*.7;x.stroke();}
+      p.x+=p.vx;p.y+=p.vy;p.vx*=.982;p.vy=p.vy*.982+.038;p.life-=p.decay;
+      if(p.life<=0){parts.splice(j,1);continue;}
+      x.globalAlpha=p.life;x.beginPath();x.arc(p.x,p.y,p.size,0,7);
+      x.fillStyle=p.color;x.fill();
+    }
+    x.globalAlpha=1;x.globalCompositeOperation='source-over';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  for(var k=0;k<6;k++) setTimeout(rocket, 220+k*240);
+
+  var tip=document.getElementById('tip'), tt;
+  function showTip(s){tip.textContent=s;tip.classList.add('show');clearTimeout(tt);
+    tt=setTimeout(function(){tip.classList.remove('show');},1600);}
+  document.addEventListener('click',function(e){
+    burst(e.clientX||W/2,e.clientY||H/2,false);
+    if(navigator.vibrate) navigator.vibrate(15);
+  });
+  function share(){
+    var data={title:(CFG.to?CFG.to+' · ':'')+(CFG.title||'新年快乐'),
+      text:(CFG.to?CFG.to+'，':'')+'新年快乐！点开有惊喜 ✨',url:location.href};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else if(navigator.clipboard){
+      navigator.clipboard.writeText(location.href)
+        .then(function(){showTip('链接已复制，发给好友吧');})
+        .catch(function(){showTip('长按地址栏复制链接');});
+    }else showTip('长按地址栏复制链接');
+  }
+  window.addEventListener('message',function(e){if(e.data==='share') share();});
+  if(CFG.autoShare){setTimeout(share,600);}
+})();
+</script>
+</body>
+</html>
