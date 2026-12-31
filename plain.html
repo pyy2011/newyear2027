@@ -32,26 +32,27 @@ canvas{position:fixed;inset:0;pointer-events:none}
  align-items:center;padding:18px 22px;font-size:10px;letter-spacing:.34em;
  color:rgba(255,225,240,.55);font-family:ui-monospace,Menlo,Consolas,monospace}
 .wrap{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;padding:26px 22px}
-.year{font-size:clamp(80px,25vw,150px);font-weight:900;line-height:.88;letter-spacing:.01em;
+ align-items:center;justify-content:flex-end;text-align:center;
+ padding:0 16px calc(46px + env(safe-area-inset-bottom))}
+.year{font-size:clamp(72px,22vw,130px);font-weight:900;line-height:.88;letter-spacing:.01em;
  font-variant-numeric:tabular-nums;
  background:linear-gradient(180deg,#fff7fb 0%,#ffd0e8 30%,#ffb3d9 50%,#d9a7ff 78%,#a78bfa 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 8px 30px rgba(255,110,180,.42));
  animation:rise .9s cubic-bezier(.16,1,.3,1) both}
-.title{font-size:clamp(26px,8vw,42px);font-weight:300;letter-spacing:.5em;text-indent:.5em;
- color:#fff1f8;margin-top:16px;text-shadow:0 0 24px rgba(255,120,190,.6),0 0 60px rgba(180,130,255,.35);
+.title{font-size:clamp(24px,7.4vw,38px);font-weight:300;letter-spacing:.5em;text-indent:.5em;
+ color:#fff1f8;margin-top:12px;text-shadow:0 0 24px rgba(255,120,190,.6),0 0 60px rgba(180,130,255,.35);
  font-family:"Songti SC","STSong","Noto Serif SC","Noto Serif CJK SC",serif;
  animation:rise .9s .15s cubic-bezier(.16,1,.3,1) both}
-.en{font-size:10px;letter-spacing:.46em;color:rgba(255,205,235,.6);margin-top:14px;
+.en{font-size:10px;letter-spacing:.46em;color:rgba(255,205,235,.6);margin-top:10px;
  font-family:ui-monospace,Menlo,Consolas,monospace;
  animation:rise .9s .22s both}
-.deco{display:flex;align-items:center;gap:12px;margin-top:20px;color:#ff9ec7;font-size:12px;
+.deco{display:flex;align-items:center;gap:12px;margin-top:14px;color:#ff9ec7;font-size:12px;
  animation:rise .9s .3s both}
-.deco:before,.deco:after{content:"";width:46px;height:1px;
+.deco:before,.deco:after{content:"";width:42px;height:1px;
  background:linear-gradient(90deg,transparent,rgba(255,180,220,.75))}
 .deco:after{background:linear-gradient(90deg,rgba(255,180,220,.75),transparent)}
-.card{position:relative;margin-top:22px;width:min(88vw,360px);padding:20px 22px;border-radius:18px;
+.card{position:relative;margin-top:16px;width:min(74vw,310px);padding:16px 20px;border-radius:18px;
  border:1px solid rgba(255,180,225,.26);
  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -64,18 +65,18 @@ canvas{position:fixed;inset:0;pointer-events:none}
  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
  animation:flow 6s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-.msg{position:relative;font-size:14px;line-height:2;letter-spacing:.07em;
+.msg{position:relative;font-size:13px;line-height:2;letter-spacing:.07em;
  color:rgba(255,240,250,.92);white-space:pre-line}
-.hint{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));z-index:5;
+.hint{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;
  text-align:center;font-size:11px;letter-spacing:.24em;color:rgba(255,220,238,.52);
  animation:blink 2.6s infinite}
 @keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes rise{0%{transform:translateY(24px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media (max-height:640px){
- .year{font-size:clamp(64px,20vw,106px)}
- .title{margin-top:10px}
- .card{margin-top:14px;padding:14px 18px}
- .hint{bottom:14px}
+ .year{font-size:clamp(60px,18vw,96px)}
+ .title{margin-top:8px}
+ .card{margin-top:10px;padding:12px 16px}
+ .hint{bottom:12px}
 }
 </style>
 </head>
@@ -117,7 +118,7 @@ canvas{position:fixed;inset:0;pointer-events:none}
     };
   }
 
-  /* ---------- 樱花树 ---------- */
+  /* ---------- 樱花树：树干在左下角，向上延伸，树冠展开 ---------- */
   function drawFlower(ctx, r, rng){
     for(var i=0;i<5;i++){
       ctx.save();
@@ -136,9 +137,9 @@ canvas{position:fixed;inset:0;pointer-events:none}
   function blossom(ctx, x, y, rng, scale){
     var n = 3 + (rng()*3|0);
     for(var i=0;i<n;i++){
-      var ox = (rng()-.5)*34*scale;
-      var oy = (rng()-.5)*28*scale;
-      var r = (4 + rng()*6)*scale;
+      var ox = (rng()-.5)*36*scale;
+      var oy = (rng()-.5)*30*scale;
+      var r = (4.5 + rng()*6.5)*scale;
       ctx.save();
       ctx.translate(x+ox, y+oy);
       ctx.rotate(rng()*6.28);
@@ -157,9 +158,27 @@ canvas{position:fixed;inset:0;pointer-events:none}
     if(depth <= 1) blossom(ctx, ex, ey, rng, .75);
     var n = depth >= 3 ? 3 : 2;
     for(var i=0;i<n;i++){
-      var spread = (0.28 + rng()*0.42) * (i % 2 ? 1 : -1);
-      if(n === 3 && i === 2) spread *= 0.55;
-      branch(ctx, ex, ey, angle + spread, len*(0.66+rng()*0.12), depth-1, rng);
+      var spread = 0.30 + rng()*0.26;
+      var dir = (i === 0) ? -1 : (i === 1 ? 1 : 0);
+      if(n === 2) dir = (i === 0) ? -1 : 1;
+      var na = angle + spread*dir;
+      branch(ctx, ex, ey, na, len*(0.68+rng()*0.10), depth-1, rng);
+    }
+  }
+  function drawTrunk(ctx, x1, y1, x2, y2, w){
+    var segs = 16;
+    var cx = (x1+x2)/2 + (y1-y2)*0.09;
+    var cy = (y1+y2)/2 + (x2-x1)*0.05;
+    var px = x1, py = y1;
+    for(var i=1;i<=segs;i++){
+      var t = i/segs, u = 1-t;
+      var nx = u*u*x1 + 2*u*t*cx + t*t*x2;
+      var ny = u*u*y1 + 2*u*t*cy + t*t*y2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = i < 5 ? '#221422' : '#33202f';
+      ctx.lineWidth = Math.max(2, w*(1 - t*0.68));
+      ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(nx,ny); ctx.stroke();
+      px = nx; py = ny;
     }
   }
   function drawTrees(){
@@ -170,13 +189,22 @@ canvas{position:fixed;inset:0;pointer-events:none}
     tctx.setTransform(dpr,0,0,dpr,0,0);
     tctx.clearRect(0,0,W,H);
     var rng = mulberry32(2027);
-    branch(tctx, W*0.03, H+10, -Math.PI/2 + 0.30, H*0.15, 4, rng);
-    branch(tctx, W*0.97, H+10, -Math.PI/2 - 0.30, H*0.14, 4, rng);
-    var g = tctx.createLinearGradient(0, H-90, 0, H);
+
+    /* 树干：屏幕左下角 → 向上延伸到画面中部偏左 */
+    var baseX = W*0.06, baseY = H+16;
+    var topX  = W*0.12, topY  = H*0.58;
+    drawTrunk(tctx, baseX, baseY, topX, topY, 17);
+    /* 树干中段向右伸出的一根侧枝 */
+    branch(tctx, W*0.085, H*0.74, -Math.PI/2 + 0.62, H*0.085, 3, rng);
+    /* 主树冠：从树干顶端向上、向四周展开 */
+    branch(tctx, topX, topY, -Math.PI/2 + 0.10, H*0.135, 4, rng);
+
+    /* 树下柔光 + 落花 */
+    var g = tctx.createLinearGradient(0, H-100, 0, H);
     g.addColorStop(0, 'rgba(255,150,200,0)');
     g.addColorStop(1, 'rgba(255,150,200,.16)');
     tctx.fillStyle = g;
-    tctx.fillRect(0, H-90, W, 90);
+    tctx.fillRect(0, H-100, W, 100);
     tctx.globalAlpha = .5;
     for(var i=0;i<26;i++){
       var px = rng()*W, py = H - rng()*26 - 4;
@@ -251,20 +279,19 @@ canvas{position:fixed;inset:0;pointer-events:none}
     rockets.push({
       x: rand(W*.14,W*.86), y: H+10,
       vx: rand(-.6,.6), vy: -rand(8,11.5),
-      target: rand(H*.14,H*.46),
+      target: rand(H*.14,H*.44),
       color: pick(COLORS),
       heart: Math.random() < .55
     });
   }
   function newPetal(){
-    var fromTree = Math.random() < .5;
+    var fromTree = Math.random() < .65;
     var px, py;
     if(fromTree){
-      var side = Math.random() < .5;
-      px = side ? W*(0.6+Math.random()*0.4) : Math.random()*W*0.4;
-      py = H*(0.45+Math.random()*0.3);
+      px = rand(W*0.02, W*0.68);
+      py = rand(H*0.10, H*0.52);
     } else {
-      px = Math.random()*W; py = -12;
+      px = rand(0, W); py = -12;
     }
     return {x:px, y:py, s:rand(4,8), rot:rand(0,6.28), vr:rand(-.03,.03),
       sway:rand(0,6.28), swaySpd:rand(.008,.02),
@@ -278,7 +305,7 @@ canvas{position:fixed;inset:0;pointer-events:none}
     x.globalCompositeOperation = 'source-over';
 
     /* 樱花落瓣 */
-    if(petals.length < 40 && Math.random() < .07) petals.push(newPetal());
+    if(petals.length < 46 && Math.random() < .08) petals.push(newPetal());
     for(var i=petals.length-1;i>=0;i--){
       var p = petals[i];
       p.y += p.vy;
